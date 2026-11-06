@@ -2,7 +2,26 @@
 
 function conectar()
 {
-    $con=mysqli_connect("localhost","root","","pnk_security");
+    mysqli_report(MYSQLI_REPORT_OFF);
+    $host = getenv('DB_HOST') ?: 'localhost';
+    $user = getenv('DB_USER') ?: 'root';
+    $pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
+    $name = getenv('DB_NAME') ?: 'pnk_security';
+    $port = (int)(getenv('DB_PORT') ?: 3306);
+
+    try {
+        $con = @mysqli_connect($host, $user, $pass, $name, $port);
+    } catch (\Throwable $e) {
+        $con = false;
+    }
+
+    if (!$con) {
+        error_log("Fallo de conexión a BD [" . mysqli_connect_errno() . "]: " . mysqli_connect_error());
+        http_response_code(503);
+        die("<h2>Servicio temporalmente no disponible</h2><p>No se pudo establecer conexión con la base de datos en: <strong>" . htmlspecialchars($host) . "</strong>. Verifique las variables de entorno de RDS y el Security Group.</p>");
+    }
+
+    mysqli_set_charset($con, 'utf8');
     return $con;
 }
 

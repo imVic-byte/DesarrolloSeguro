@@ -3,3 +3,23 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Contenerización Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Empaquetados, imágenes exportadas y sumas de verificación
+*.tar
+*.tar.gz
+*.sha256
+
+# Scripts de automatización y aprovisionamiento
+export_image.sh
+push_ecr.sh
+aws_user_data.sh
+*.sh
+
+# Variables de entorno y credenciales
+.env
+.env.*

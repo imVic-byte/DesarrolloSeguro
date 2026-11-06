@@ -4,19 +4,14 @@ include("setup/setup.php");
 session_start();
 
 mysqli_set_charset(conectar(), 'utf8');
-// Obtención y validación del ID de restaurante (GET -> SESSION -> Fallback)
-$id_restaurante = null;
-
+// Obtención y validación del ID de restaurante
+// Si viene por GET se valida; de lo contrario, se fuerza siempre al restaurante principal (1)
 if (isset($_GET['id']) && filter_var($_GET['id'], FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]])) {
     $id_restaurante = (int)$_GET['id'];
-    $_SESSION['id'] = $id_restaurante;
-} elseif (isset($_SESSION['id']) && filter_var($_SESSION['id'], FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]])) {
-    $id_restaurante = (int)$_SESSION['id'];
 } else {
-    // Fallback predeterminado seguro al primer restaurante activo
     $id_restaurante = 1;
-    $_SESSION['id'] = $id_restaurante;
 }
+$_SESSION['id'] = $id_restaurante;
 
 $key = $id_restaurante;
 
@@ -65,7 +60,7 @@ direcciones.id WHERE restautantes.id = ".$key." AND restautantes.eliminado IS NU
           <div class="input-group-prepend">
             <span class="input-group-text" id="basic-addon1">@</span>
           </div>
-            <input type="email" class="form-control" name="frmusuario" placeholder="Correo" required>
+            <input type="text" class="form-control" name="frmusuario" placeholder="Correo" required>
         </div>
         <div class="form-group mr-2">
             <input type="password" class="form-control" name="frmpassword" placeholder="Contraseña" required>
